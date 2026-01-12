@@ -1,0 +1,441 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriScan AI - Smart Food Nutrition Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981',
+                        secondary: '#3B82F6',
+                        accent: '#F59E0B',
+                        success: '#059669',
+                        error: '#DC2626'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Mobile App Container -->
+    <div class="max-w-md mx-auto bg-white shadow-2xl min-h-screen relative">
+        
+        <!-- Header -->
+        <header class="bg-primary text-white p-4 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-camera text-2xl"></i>
+                <h1 class="text-xl font-bold">NutriScan AI</h1>
+            </div>
+            <button class="p-2 hover:bg-white hover:bg-opacity-10 rounded-full transition-colors">
+                <i class="fas fa-user-circle text-xl"></i>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="pb-20">
+            
+            <!-- @COMPONENT: CameraSection -->
+            <!-- Hero Camera Section -->
+            <section class="bg-gradient-to-br from-primary to-green-600 text-white p-6 text-center">
+                <div class="mb-4">
+                    <i class="fas fa-camera text-4xl mb-2"></i>
+                    <h2 class="text-2xl font-bold mb-2">Scan Your Food</h2>
+                    <p class="text-green-100">Take a photo to get instant nutrition analysis</p>
+                </div>
+                
+                <!-- Camera Button -->
+                <button class="bg-white text-primary px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center justify-center space-x-2 mx-auto">
+                    <i class="fas fa-camera"></i>
+                    <span>Take Photo</span>
+                </button>
+                
+                <!-- Upload Option -->
+                <div class="mt-4 text-center">
+                    <span class="text-green-100">or</span>
+                    <button class="ml-2 underline text-green-100 hover:text-white transition-colors">
+                        Upload from Gallery
+                    </button>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: CameraSection -->
+
+            <!-- @COMPONENT: QuickStats -->
+            <!-- Today's Progress -->
+            <section class="p-6 bg-white">
+                <h3 class="text-lg font-semibold mb-4 flex items-center">
+                    <i class="fas fa-chart-line text-primary mr-2"></i>
+                    Today's Progress
+                </h3>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-4 rounded-xl">
+                        <div class="text-2xl font-bold text-blue-600" data-bind="dailyCalories">1,420</div>
+                        <div class="text-sm text-blue-500">Calories</div>
+                        <div class="text-xs text-blue-400">Goal: 2,000</div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-green-50 to-green-100 p-4 rounded-xl">
+                        <div class="text-2xl font-bold text-green-600" data-bind="dailyProtein">68g</div>
+                        <div class="text-sm text-green-500">Protein</div>
+                        <div class="text-xs text-green-400">Goal: 120g</div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-amber-50 to-amber-100 p-4 rounded-xl">
+                        <div class="text-2xl font-bold text-amber-600" data-bind="dailyCarbs">180g</div>
+                        <div class="text-sm text-amber-500">Carbs</div>
+                        <div class="text-xs text-amber-400">Goal: 250g</div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-4 rounded-xl">
+                        <div class="text-2xl font-bold text-purple-600" data-bind="dailyFat">52g</div>
+                        <div class="text-sm text-purple-500">Fat</div>
+                        <div class="text-xs text-purple-400">Goal: 67g</div>
+                    </div>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: QuickStats -->
+
+            <!-- @COMPONENT: RecentAnalysis -->
+            <!-- Recent Food Analysis -->
+            <section class="p-6 bg-gray-50">
+                <h3 class="text-lg font-semibold mb-4 flex items-center">
+                    <i class="fas fa-history text-primary mr-2"></i>
+                    Recent Scans
+                </h3>
+                
+                <!-- @MAP: recentScans.map(scan => ( -->
+                <div class="space-y-4">
+                    <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+                        <div class="flex items-start space-x-3">
+                            <!-- A delicious grilled chicken breast with vegetables on a white plate -->
+                            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=80&h=80" 
+                                 alt="Grilled chicken with vegetables" 
+                                 class="w-16 h-16 rounded-lg object-cover" 
+                                 data-mock-image="true">
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-gray-900" data-bind="scan.foodName">Grilled Chicken Breast</h4>
+                                <p class="text-sm text-gray-500" data-bind="scan.time">2 hours ago</p>
+                                <div class="flex items-center space-x-4 mt-2">
+                                    <span class="text-sm text-blue-600 font-medium" data-bind="scan.calories">320 cal</span>
+                                    <span class="text-sm text-green-600" data-bind="scan.protein">45g protein</span>
+                                </div>
+                            </div>
+                            <button class="text-gray-400 hover:text-primary transition-colors">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+                        <div class="flex items-start space-x-3">
+                            <!-- A colorful quinoa salad bowl with mixed vegetables and herbs -->
+                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=80&h=80" 
+                                 alt="Quinoa salad bowl" 
+                                 class="w-16 h-16 rounded-lg object-cover" 
+                                 data-mock-image="true">
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-gray-900" data-bind="scan.foodName">Quinoa Salad Bowl</h4>
+                                <p class="text-sm text-gray-500" data-bind="scan.time">5 hours ago</p>
+                                <div class="flex items-center space-x-4 mt-2">
+                                    <span class="text-sm text-blue-600 font-medium" data-bind="scan.calories">280 cal</span>
+                                    <span class="text-sm text-green-600" data-bind="scan.protein">12g protein</span>
+                                </div>
+                            </div>
+                            <button class="text-gray-400 hover:text-primary transition-colors">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+                        <div class="flex items-start space-x-3">
+                            <!-- A stack of whole grain pancakes with fresh berries and honey -->
+                            <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=80&h=80" 
+                                 alt="Pancakes with berries" 
+                                 class="w-16 h-16 rounded-lg object-cover" 
+                                 data-mock-image="true">
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-gray-900" data-bind="scan.foodName">Whole Grain Pancakes</h4>
+                                <p class="text-sm text-gray-500" data-bind="scan.time">Yesterday</p>
+                                <div class="flex items-center space-x-4 mt-2">
+                                    <span class="text-sm text-blue-600 font-medium" data-bind="scan.calories">450 cal</span>
+                                    <span class="text-sm text-green-600" data-bind="scan.protein">18g protein</span>
+                                </div>
+                            </div>
+                            <button class="text-gray-400 hover:text-primary transition-colors">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </section>
+            <!-- @END_COMPONENT: RecentAnalysis -->
+
+            <!-- @COMPONENT: AIAssistant -->
+            <!-- AI Assistant Chat -->
+            <section class="p-6 bg-white">
+                <h3 class="text-lg font-semibold mb-4 flex items-center">
+                    <i class="fas fa-robot text-primary mr-2"></i>
+                    AI Nutrition Assistant
+                </h3>
+                
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 mb-4">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-robot text-white text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-700" data-mock="true">
+                                "Based on your recent meals, you're doing great with protein intake! 
+                                Consider adding more fiber-rich vegetables to help with digestion and satiety."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-2">
+                    <button class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 p-3 rounded-lg text-left transition-colors">
+                        <i class="fas fa-question-circle mr-2 text-primary"></i>
+                        "Is this meal good for weight loss?"
+                    </button>
+                    <button class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 p-3 rounded-lg text-left transition-colors">
+                        <i class="fas fa-utensils mr-2 text-primary"></i>
+                        "Suggest a high-protein breakfast"
+                    </button>
+                    <button class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 p-3 rounded-lg text-left transition-colors">
+                        <i class="fas fa-leaf mr-2 text-primary"></i>
+                        "What nutrients am I missing?"
+                    </button>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: AIAssistant -->
+
+            <!-- @COMPONENT: WeeklyInsights -->
+            <!-- Weekly Insights -->
+            <section class="p-6 bg-gray-50">
+                <h3 class="text-lg font-semibold mb-4 flex items-center">
+                    <i class="fas fa-chart-bar text-primary mr-2"></i>
+                    Weekly Insights
+                </h3>
+                
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="bg-white rounded-xl p-4 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-semibold text-gray-900">Average Daily Calories</h4>
+                            <span class="text-lg font-bold text-primary" data-bind="weeklyStats.avgCalories">1,680</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: 84%"></div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2">84% of your goal</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-4 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-semibold text-gray-900">Meals Tracked</h4>
+                            <span class="text-lg font-bold text-success" data-bind="weeklyStats.mealsTracked">18/21</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-success h-2 rounded-full" style="width: 86%"></div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2">Great consistency!</p>
+                    </div>
+                </div>
+            </section>
+            <!-- @END_COMPONENT: WeeklyInsights -->
+
+        </main>
+
+        <!-- @COMPONENT: BottomNavigation -->
+        <!-- Bottom Navigation -->
+        <nav class="fixed bottom-0 left-1/2 transform -translate-x-1/2 max-w-md w-full bg-white border-t border-gray-200 px-4 py-2">
+            <div class="flex justify-around">
+                <button class="flex flex-col items-center space-y-1 py-2 px-3 text-primary">
+                    <i class="fas fa-home text-xl"></i>
+                    <span class="text-xs font-medium">Home</span>
+                </button>
+                <button class="flex flex-col items-center space-y-1 py-2 px-3 text-gray-400 hover:text-primary transition-colors">
+                    <i class="fas fa-search text-xl"></i>
+                    <span class="text-xs">Search</span>
+                </button>
+                <button class="flex flex-col items-center space-y-1 py-2 px-3 text-gray-400 hover:text-primary transition-colors relative">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center -mt-6 shadow-lg">
+                        <i class="fas fa-camera text-white text-xl"></i>
+                    </div>
+                    <span class="text-xs mt-1">Scan</span>
+                </button>
+                <button class="flex flex-col items-center space-y-1 py-2 px-3 text-gray-400 hover:text-primary transition-colors">
+                    <i class="fas fa-chart-line text-xl"></i>
+                    <span class="text-xs">Stats</span>
+                </button>
+                <button class="flex flex-col items-center space-y-1 py-2 px-3 text-gray-400 hover:text-primary transition-colors">
+                    <i class="fas fa-user text-xl"></i>
+                    <span class="text-xs">Profile</span>
+                </button>
+            </div>
+        </nav>
+        <!-- @END_COMPONENT: BottomNavigation -->
+
+        <!-- @COMPONENT: FloatingActionButton -->
+        <!-- Quick Actions Floating Button -->
+        <div class="fixed bottom-24 right-4 max-w-md">
+            <button class="w-14 h-14 bg-accent text-white rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-200 flex items-center justify-center">
+                <i class="fas fa-plus text-xl"></i>
+            </button>
+        </div>
+        <!-- @END_COMPONENT: FloatingActionButton -->
+
+    </div>
+
+    <!-- @COMPONENT: LoadingOverlay -->
+    <!-- Loading Overlay for AI Analysis -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden" id="loadingOverlay">
+        <div class="bg-white rounded-2xl p-8 max-w-sm mx-4 text-center">
+            <div class="animate-spin w-12 h-12 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4"></div>
+            <h3 class="text-lg font-semibold mb-2">Analyzing your food...</h3>
+            <p class="text-gray-600">This usually takes 2-3 seconds</p>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: LoadingOverlay -->
+
+    <!-- @COMPONENT: FoodAnalysisModal -->
+    <!-- Food Analysis Results Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-end justify-center z-50 hidden" id="analysisModal">
+        <div class="bg-white rounded-t-3xl w-full max-w-md mx-auto max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-bold">Food Analysis Results</h3>
+                    <button class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- A perfectly cooked salmon fillet with asparagus and quinoa on a white plate -->
+                <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                     alt="Grilled salmon with asparagus and quinoa" 
+                     class="w-full h-48 object-cover rounded-xl mb-4" 
+                     data-mock-image="true">
+                
+                <div class="space-y-4">
+                    <div class="bg-blue-50 rounded-xl p-4">
+                        <h4 class="font-semibold text-blue-900 mb-2">Identified Foods</h4>
+                        <ul class="space-y-1 text-sm text-blue-800" data-mock="true">
+                            <li>• Grilled Salmon (6 oz)</li>
+                            <li>• Steamed Asparagus (1 cup)</li>
+                            <li>• Quinoa (0.5 cup cooked)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-green-50 rounded-xl p-4 text-center">
+                            <div class="text-2xl font-bold text-green-600" data-mock="true">420</div>
+                            <div class="text-sm text-green-500">Calories</div>
+                        </div>
+                        <div class="bg-blue-50 rounded-xl p-4 text-center">
+                            <div class="text-2xl font-bold text-blue-600" data-mock="true">38g</div>
+                            <div class="text-sm text-blue-500">Protein</div>
+                        </div>
+                        <div class="bg-amber-50 rounded-xl p-4 text-center">
+                            <div class="text-2xl font-bold text-amber-600" data-mock="true">22g</div>
+                            <div class="text-sm text-amber-500">Carbs</div>
+                        </div>
+                        <div class="bg-purple-50 rounded-xl p-4 text-center">
+                            <div class="text-2xl font-bold text-purple-600" data-mock="true">18g</div>
+                            <div class="text-sm text-purple-500">Fat</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-xl p-4">
+                        <h4 class="font-semibold text-gray-900 mb-2">Nutrition Highlights</h4>
+                        <div class="space-y-2 text-sm text-gray-700" data-mock="true">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                High in Omega-3 fatty acids
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                Excellent protein source
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                Rich in fiber and vitamins
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-primary text-white py-3 rounded-xl font-semibold hover:bg-green-600 transition-colors">
+                            Save to Diary
+                        </button>
+                        <button class="flex-1 bg-gray-100 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-colors">
+                            Ask AI
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: FoodAnalysisModal -->
+
+    <script>
+        // TODO: Implement Gemini Vision API integration for food recognition
+        // TODO: Implement Nutritionix API integration for nutrition data
+        // TODO: Implement local storage for meal tracking
+        // TODO: Add camera functionality for mobile devices
+        // TODO: Implement real-time nutrition tracking calculations
+        
+        (function() {
+            // Basic UI interactions
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const analysisModal = document.getElementById('analysisModal');
+            
+            // Simulate camera capture and AI analysis
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('button') && e.target.closest('button').textContent.includes('Take Photo')) {
+                    // Show loading overlay
+                    loadingOverlay.classList.remove('hidden');
+                    
+                    // Simulate AI processing time
+                    setTimeout(() => {
+                        loadingOverlay.classList.add('hidden');
+                        analysisModal.classList.remove('hidden');
+                    }, 2500);
+                }
+                
+                // Close modal functionality
+                if (e.target.closest('.fa-times')) {
+                    analysisModal.classList.add('hidden');
+                }
+            });
+            
+            // Close modal when clicking outside
+            analysisModal.addEventListener('click', function(e) {
+                if (e.target === analysisModal) {
+                    analysisModal.classList.add('hidden');
+                }
+            });
+            
+            // Navigation highlighting
+            const navButtons = document.querySelectorAll('nav button');
+            navButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    navButtons.forEach(btn => btn.classList.remove('text-primary'));
+                    navButtons.forEach(btn => btn.classList.add('text-gray-400'));
+                    this.classList.remove('text-gray-400');
+                    this.classList.add('text-primary');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
